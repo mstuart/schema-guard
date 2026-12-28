@@ -54,3 +54,16 @@ test("typed arrays retain the initial length when a getter extends input", (t) =
   t.true(schemaGuard({ values: "string[]" })({ values }));
   t.is(values.length, 2);
 });
+
+test("required fields do not pass through inherited prototype properties", (t) => {
+  const guard = schemaGuard({ constructor: "function", toString: "function" });
+  t.false(guard({}));
+
+  const own = {};
+  Object.defineProperties(own, {
+    constructor: { enumerable: true, value: () => undefined },
+    toString: { enumerable: true, value: () => undefined },
+  });
+  t.true(guard(own));
+  t.true(schemaGuard({ toString: "function?" })({}));
+});
