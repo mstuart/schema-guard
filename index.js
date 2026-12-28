@@ -47,7 +47,8 @@ export default function schemaGuard(schema) {
     }
 
     for (const [key, type] of entries) {
-      if (!checkType(value[key], type)) {
+      const fieldValue = Object.hasOwn(value, key) ? value[key] : undefined;
+      if (!checkType(fieldValue, type)) {
         return false;
       }
     }
